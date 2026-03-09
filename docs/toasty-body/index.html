@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toasty Body - Heated Apparel | Instant Warmth, All Day</title>
+    <meta name="description" content="Premium USB-powered heated clothing. Heats in 30 seconds, lasts up to 10 hours. Perfect for cold commutes, outdoor work, and winter adventures.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header & Nav */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.7;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .cta-button:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+        }
+        
+        /* Features */
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            padding: 2rem;
+            background: #f8f8f8;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Products */
+        .products {
+            background: #f0f0f0;
+            padding: 4rem 2rem;
+        }
+        
+        .products-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .products h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #4a4a4a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .product-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-features {
+            list-style: none;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-features li:before {
+            content: "✓ ";
+            color: #ff6b35;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        /* Social Proof */
+        .social-proof {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .social-proof h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .stars {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .testimonial p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 0.95rem;
+        }
+        
+        /* FAQ */
+        .faq {
+            background: #f8f8f8;
+            padding: 4rem 2rem;
+        }
+        
+        .faq-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1a1a1a;
+            user-select: none;
+        }
+        
+        .faq-question:hover {
+            background: #f5f5f5;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+        
+        .toggle-icon {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .features h2, .products h2, .social-proof h2, .faq h2, .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">🔥 TOASTY BODY</div>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#products">Products</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Instant Warmth. All Day Comfort.</h1>
+            <p class="hero-subtitle">USB-powered heated apparel that heats in 30 seconds and lasts up to 10 hours. Perfect for cold commutes, outdoor work, and winter adventures.</p>
+            <a href="#products" class="cta-button">Shop Heated Apparel</a>
+        </div>
+    </section>
+    
+    <!-- Features -->
+    <section class="features" id="features">
+        <h2>Why Choose Toasty Body?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>30-Second Warmth</h3>
+                <p>Instant heat at the press of a button. No waiting, no hassle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔋</div>
+                <h3>10-Hour Battery</h3>
+                <p>All-day comfort on a single charge with three adjustable heat levels.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧥</div>
+                <h3>Premium Materials</h3>
+                <p>Durable, machine-washable fabric designed for daily wear and layering.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Safe & Certified</h3>
+                <p>CE certified with ultra-thin heating elements and built-in safeguards.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Zone Control</h3>
+                <p>Independent back and belly zone controls for personalized warmth.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💪</div>
+                <h3>Works with Any Power Bank</h3>
+                <p>Compatible with standard USB power banks you already own.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="products-content">
+            <h2>Our Product Range</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🧥</div>
+                    <div class="product-info">
+                        <h3>Heated Gilet</h3>
+                        <p>Sleek, quilted puffer vest with chest control panel</p>
+                        <ul class="product-features">
+                            <li>Full-length zipper</li>
+                            <li>Horizontal quilting</li>
+                            <li>Hand pockets</li>
+                            <li>Layer-friendly fit</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🎽</div>
+                    <div class="product-info">
+                        <h3>Base Layer Set</h3>
+                        <p>Form-fitting thermal top and pants combination</p>
+                        <ul class="product-features">
+                            <li>Invisible under clothes</li>
+                            <li>12-zone heating</li>
+                            <li>Slim design</li>
+                            <li>All-day wear</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🧥</div>
+                    <div class="product-info">
+                        <h3>Heated Hoodie</h3>
+                        <p>Cozy pullover with built-in heating technology</p>
+                        <ul class="product-features">
+                            <li>Oversized fit</li>
+                            <li>Front pocket</li>
+                            <li>Soft fleece</li>
+                            <li>Perfect for relaxing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🧤</div>
+                    <div class="product-info">
+                        <h3>Heated Gloves</h3>
+                        <p>Keep hands warm during outdoor activities</p>
+                        <ul class="product-features">
+                            <li>Full finger coverage</li>
+                            <li>Touch-screen compatible</li>
+                            <li>Water resistant</li>
+                            <li>Flexible fit</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🧥</div>
+                    <div class="product-info">
+                        <h3>Heated Jacket</h3>
+                        <p>Premium puffer jacket with full sleeves</p>
+                        <ul class="product-features">
+                            <li>Chunky baffles</li>
+                            <li>Full-length zipper</li>
+                            <li>Stand collar</li>
+                            <li>Elasticated cuffs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🧦</div>
+                    <div class="product-info">
+                        <h3>Heated Socks</h3>
+                        <p>Keep feet toasty in any weather</p>
+                        <ul class="product-features">
+                            <li>Ankle support</li>
+                            <li>Moisture-wicking</li>
+                            <li>Durable fabric</li>
+                            <li>Machine washable</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social Proof -->
+    <section class="social-proof" id="testimonials">
+        <h2>Loved by 15,000+ Cold Weather Warriors</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"The warmth is instant and consistent. I use it every day during my commute. Best investment for winter."</p>
+                <div class="testimonial-author">— Sarah M., Seattle</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"As an outdoor worker, this is a game-changer. I can actually feel my hands again. Worth every penny."</p>
+                <div class="testimonial-author">— Mike T., Denver</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Perfect for hiking and camping. Lightweight, doesn't show under my jacket, and heats on demand."</p>
+                <div class="testimonial-author">— Emma L., Portland</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="faq-content">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How long does the battery last?</span>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Our heated apparel provides up to 10 hours of continuous warmth on a single charge, depending on the heat level selected (low, medium, or high) and the power bank capacity.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How quickly does it heat up?</span>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>It heats up in just 30 seconds from a cold start. You'll feel immediate warmth at your back and belly zones.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I wash my heated apparel?</span>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! Simply disconnect the battery/power bank and machine wash on a gentle cycle. All materials are designed for durability and regular washing.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Is it safe?</span>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes. Our products are CE certified with ultra-thin heating elements and built-in temperature safeguards. They're designed to be safe for all-day wear.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What power bank do I need?</span>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Any standard USB power bank will work. A 10,000mAh power bank is ideal for a full day of use. You probably already have one!</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's your return policy?</span>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a 30-day hassle-free return policy. If you're not completely satisfied, we'll make it right.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Stop Freezing. Start Toasting.</h2>
+        <p>Join 15,000+ customers who've discovered effortless warmth</p>
+        <a href="#products" class="cta-button">Shop Heated Apparel Now</a>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Toasty Body. All rights reserved. | Free tracked shipping worldwide | 30-day hassle-free returns</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">Built with ❤️ by <a href="https://github.com/jamesfosterecom">James Foster</a></p>
+    </footer>
+    
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+                const icon = question.querySelector('.toggle-icon');
+                icon.textContent = item.classList.contains('active') ? '−' : '+';
+            });
+        });
+    </script>
+</body>
+</html>
